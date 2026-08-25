@@ -100,7 +100,9 @@ const { paginationList, total, setCurrentPage, currentPage } = usePagination(
 );
 
 watchEffect(() => {
-  currentSelect.value = modelValue.value;
+  const boundValue = attrs[props.modelValueProp];
+  currentSelect.value =
+    typeof boundValue === 'string' ? boundValue : modelValue.value;
 });
 
 watch(
@@ -111,8 +113,7 @@ watch(
 );
 
 const handleClick = (icon: string) => {
-  currentSelect.value = icon;
-  modelValue.value = icon;
+  updateCurrentSelect(icon);
   close();
 };
 

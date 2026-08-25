@@ -40,12 +40,7 @@ function defineApplicationConfig(userConfigPromise?: DefineApplicationOptions) {
       isBuild,
       license: true,
       mode,
-      nitroMock: !isBuild,
-      nitroMockOptions: {},
       print: !isBuild,
-      printInfoMap: {
-        'Vben Admin Docs': 'https://doc.vben.pro',
-      },
       pwa: true,
       pwaOptions: getDefaultPwaOptions(appTitle),
       vxeTableLazyImport: true,
@@ -106,8 +101,11 @@ function createCssOptions(injectGlobalScss = true): CSSOptions {
           scss: {
             additionalData: (content: string, filepath: string) => {
               const relativePath = relative(root, filepath);
-              // apps下的包注入全局样式
-              if (relativePath.startsWith(`apps${path.sep}`)) {
+              // 应用源码注入全局样式
+              if (
+                relativePath.startsWith(`apps${path.sep}`) ||
+                relativePath.startsWith(`src${path.sep}`)
+              ) {
                 return `@use "@vben/styles/global" as *;\n${content}`;
               }
               return content;

@@ -16,7 +16,6 @@ const DEFAULT_CONFIG = {
   allowedExtensions: ['.cjs', '.js', '.jsx', '.mjs', '.ts', '.tsx', '.vue'],
   ignoreDirs: [
     'dist',
-    '.turbo',
     'output',
     '.cache',
     'scripts',

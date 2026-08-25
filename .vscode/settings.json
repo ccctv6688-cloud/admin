@@ -62,7 +62,7 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
+    "editor.defaultFormatter": "vscode.typescript-language-features"
   },
   "[json]": {
     "editor.defaultFormatter": "oxc.oxc-vscode"
@@ -74,7 +74,7 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[vue]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
+    "editor.defaultFormatter": "vscode.typescript-language-features"
   },
 
   // extensions
@@ -103,7 +103,6 @@
   "files.exclude": {
     "**/.eslintcache": true,
     "**/bower_components": true,
-    "**/.turbo": true,
     "**/.idea": true,
     "**/.vitepress": true,
     "**/tmp": true,
@@ -127,7 +126,7 @@
     "**/yarn.lock": true
   },
 
-  "typescript.tsserver.exclude": ["**/node_modules", "**/dist", "**/.turbo"],
+  "typescript.tsserver.exclude": ["**/node_modules", "**/dist"],
 
   // search
   "search.searchEditor.singleClickBehaviour": "peekDefinition",
@@ -212,11 +211,7 @@
 
   "cssVariables.lookupFiles": ["packages/@core/base/design/src/**/*.css"],
 
-  "i18n-ally.localesPaths": [
-    "packages/locales/src/langs",
-    "playground/src/locales/langs",
-    "apps/*/src/locales/langs"
-  ],
+  "i18n-ally.localesPaths": ["packages/locales/src/langs", "src/locales/langs"],
   "i18n-ally.pathMatcher": "{locale}/{namespace}.{ext}",
   "i18n-ally.enabledParsers": ["json"],
   "i18n-ally.sourceLanguage": "en",

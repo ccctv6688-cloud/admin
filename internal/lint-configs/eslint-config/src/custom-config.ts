@@ -12,7 +12,7 @@ const customConfig: Linter.Config[] = [
   },
   {
     files: [
-      'apps/**/**',
+      'src/**/**',
       'packages/effects/**/**',
       'packages/utils/**/**',
       'packages/types/**/**',
@@ -24,8 +24,8 @@ const customConfig: Linter.Config[] = [
     },
   },
   {
-    // apps内部的一些基础规则
-    files: ['apps/**/**'],
+    // 应用源码内部的一些基础规则
+    files: ['src/**/**'],
     ignores: restrictedImportIgnores,
     rules: {
       'no-restricted-imports': [
@@ -122,13 +122,6 @@ const customConfig: Linter.Config[] = [
           ],
         },
       ],
-    },
-  },
-  // 后端模拟代码，不需要太多规则
-  {
-    files: ['apps/backend-mock/**/**', 'docs/**/**'],
-    rules: {
-      'no-console': 'off',
     },
   },
   {

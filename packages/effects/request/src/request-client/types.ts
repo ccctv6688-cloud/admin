@@ -69,8 +69,8 @@ type MakeErrorMessageFn = (message: string, error: any) => void;
 
 interface HttpResponse<T = any> {
   /**
-   * 0 表示成功 其他表示失败
-   * 0 means success, others means fail
+   * 200 表示成功，201 表示业务失败，401 表示登录态失效
+   * 200 means success, 201 means business error, 401 means auth expired
    */
   code: number;
   data: T;
