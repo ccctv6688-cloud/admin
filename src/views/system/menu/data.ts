@@ -46,6 +46,11 @@ export function useColumns(
       width: 100,
     },
     {
+      field: 'permissionModule',
+      title: $t('system.menu.permissionModule'),
+      width: 160,
+    },
+    {
       field: 'permissionCode',
       title: $t('system.menu.authCode'),
       width: 200,

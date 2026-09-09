@@ -3,12 +3,14 @@ import type { BasicUserInfo } from '@vben-core/typings';
 interface UserPermissionItem {
   action: string;
   id: number;
-  module: string;
+  label?: string;
+  module?: string;
   name: string;
 }
 
 interface UserPermissionModule {
   module: string;
+  moduleName?: string;
   permissions: UserPermissionItem[];
 }
 

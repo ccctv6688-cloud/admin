@@ -1,0 +1,69 @@
+{
+  "title": "个人中心",
+  "tabs": {
+    "basic": "基本设置",
+    "security": "安全设置",
+    "password": "修改密码",
+    "notice": "新消息提醒"
+  },
+  "base": {
+    "avatar": "头像",
+    "nickname": "昵称",
+    "username": "用户名",
+    "roles": "角色",
+    "email": "邮箱",
+    "phone": "手机号",
+    "remark": "个人简介",
+    "cropAvatar": "裁剪头像",
+    "uploadAvatar": "上传头像",
+    "changeAvatar": "更换头像",
+    "avatarTypeError": "头像只支持 jpg、png、gif 格式。",
+    "avatarUpdateSuccess": "头像更新成功",
+    "basicUpdateSuccess": "基本信息更新成功"
+  },
+  "password": {
+    "oldPassword": "旧密码",
+    "newPassword": "新密码",
+    "confirmPassword": "确认密码",
+    "oldPasswordPlaceholder": "请输入旧密码",
+    "newPasswordPlaceholder": "请输入新密码",
+    "confirmPasswordPlaceholder": "请再次输入新密码",
+    "confirmPasswordRequired": "请再次输入新密码",
+    "passwordMismatch": "两次输入的密码不一致",
+    "updateSuccess": "密码修改成功"
+  },
+  "security": {
+    "accountPassword": "账户密码",
+    "accountPasswordDesc": "当前密码强度：强",
+    "securityPhone": "密保手机",
+    "securityPhoneDesc": "已绑定手机：138****8293",
+    "securityQuestion": "密保问题",
+    "securityQuestionDesc": "未设置密保问题，密保问题可有效保护账户安全",
+    "securityEmail": "备用邮箱",
+    "securityEmailDesc": "已绑定邮箱：ant***sign.com",
+    "securityMfa": "MFA 设备",
+    "securityMfaDesc": "未绑定 MFA 设备，绑定后，可以进行二次确认"
+  },
+  "notice": {
+    "accountMessage": "账户消息",
+    "accountMessageDesc": "其他用户的消息将以站内信的形式通知",
+    "systemMessage": "系统消息",
+    "systemMessageDesc": "系统消息将以站内信的形式通知",
+    "todoTask": "待办任务",
+    "todoTaskDesc": "待办任务将以站内信的形式通知"
+  },
+  "imageCropUpload": {
+    "modalTitle": "裁剪图片",
+    "previewTitle": "预览",
+    "upload": "上传图片",
+    "cancel": "取消",
+    "originalUpload": "原图上传",
+    "rotateRight": "向右旋转",
+    "typeError": "图片只支持 jpg、png、gif 格式。",
+    "typeErrorWithTypes": "图片只支持 {0} 格式。",
+    "missingUrl": "图片上传成功，但接口没有返回图片地址。",
+    "cropError": "图片裁剪失败，请重新选择图片。",
+    "rotateError": "图片旋转失败，请重新选择图片。",
+    "previewAlt": "图片预览"
+  }
+}

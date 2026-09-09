@@ -30,8 +30,14 @@ function getRoleSelectProps() {
   };
 }
 
+function useCanReadRoleList() {
+  const { hasAccessByCodes } = useAccess();
+  return hasAccessByCodes(['READ_SYSTEM_ROLE']);
+}
+
 export function useFormSchema(): VbenFormSchema<SystemUserApi.UserForm>[] {
-  return [
+  const canReadRoleList = useCanReadRoleList();
+  const schema: VbenFormSchema<SystemUserApi.UserForm>[] = [
     {
       component: 'Input',
       fieldName: 'username',
@@ -62,16 +68,6 @@ export function useFormSchema(): VbenFormSchema<SystemUserApi.UserForm>[] {
       label: $t('system.user.email'),
     },
     {
-      component: 'ApiSelect',
-      componentProps: {
-        ...getRoleSelectProps(),
-        mode: 'multiple',
-      },
-      fieldName: 'roles',
-      label: $t('system.user.roles'),
-      rules: 'required',
-    },
-    {
       component: 'RadioGroup',
       componentProps: {
         buttonStyle: 'solid',
@@ -88,10 +84,26 @@ export function useFormSchema(): VbenFormSchema<SystemUserApi.UserForm>[] {
       label: $t('system.user.remark'),
     },
   ];
+
+  if (canReadRoleList) {
+    schema.splice(5, 0, {
+      component: 'ApiSelect',
+      componentProps: {
+        ...getRoleSelectProps(),
+        mode: 'multiple',
+      },
+      fieldName: 'roles',
+      label: $t('system.user.roles'),
+      rules: 'required',
+    });
+  }
+
+  return schema;
 }
 
 export function useGridFormSchema(): VbenFormSchema[] {
-  return [
+  const canReadRoleList = useCanReadRoleList();
+  const schema: VbenFormSchema[] = [
     {
       component: 'Input',
       fieldName: 'username',
@@ -113,12 +125,6 @@ export function useGridFormSchema(): VbenFormSchema[] {
       label: $t('system.user.email'),
     },
     {
-      component: 'ApiSelect',
-      componentProps: getRoleSelectProps(),
-      fieldName: 'roleId',
-      label: $t('system.user.roles'),
-    },
-    {
       component: 'Select',
       componentProps: {
         allowClear: true,
@@ -133,6 +139,17 @@ export function useGridFormSchema(): VbenFormSchema[] {
       label: $t('system.user.createTime'),
     },
   ];
+
+  if (canReadRoleList) {
+    schema.splice(4, 0, {
+      component: 'ApiSelect',
+      componentProps: getRoleSelectProps(),
+      fieldName: 'roleId',
+      label: $t('system.user.roles'),
+    });
+  }
+
+  return schema;
 }
 
 export function useColumns<T = SystemUserApi.SystemUser>(

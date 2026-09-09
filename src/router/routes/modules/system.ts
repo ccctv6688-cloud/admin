@@ -5,7 +5,13 @@ import { $t } from '#/locales';
 const routes: RouteRecordRaw[] = [
   {
     meta: {
-      authority: ['READ_SYSTEM_USER', 'READ_SYSTEM_ROLE', 'READ_SYSTEM_MENU'],
+      authority: [
+        'READ_SYSTEM_USER',
+        'READ_SYSTEM_ROLE',
+        'READ_SYSTEM_MENU',
+        'READ_SYSTEM_DICT',
+        'READ_SYSTEM_CONFIG',
+      ],
       icon: 'ion:settings-outline',
       order: 9997,
       title: $t('system.title'),
@@ -42,6 +48,26 @@ const routes: RouteRecordRaw[] = [
           title: $t('system.menu.title'),
         },
         component: () => import('#/views/system/menu/list.vue'),
+      },
+      {
+        path: 'dict',
+        name: 'SystemDict',
+        meta: {
+          authority: ['READ_SYSTEM_DICT'],
+          icon: 'lucide:book-open-text',
+          title: $t('system.dict.title'),
+        },
+        component: () => import('#/views/system/dict/list.vue'),
+      },
+      {
+        path: 'config',
+        name: 'SystemConfig',
+        meta: {
+          authority: ['READ_SYSTEM_CONFIG'],
+          icon: 'mdi:cog-outline',
+          title: $t('system.config.title'),
+        },
+        component: () => import('#/views/system/config/list.vue'),
       },
     ],
   },

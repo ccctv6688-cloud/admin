@@ -1,6 +1,10 @@
+import process from 'node:process';
+
 import { defineConfig } from '@vben/vite-config';
 
-export default defineConfig(async () => {
+import { loadEnv } from 'vite';
+export default defineConfig(async (config) => {
+  const env = loadEnv(config?.mode || 'development', process.cwd(), 'VITE_');
   return {
     application: {},
     vite: {
@@ -9,8 +13,8 @@ export default defineConfig(async () => {
           '/api': {
             changeOrigin: true,
             rewrite: (path) => path.replace(/^\/api/, ''),
-            // mock代理目标地址
-            target: 'http://localhost:3000/api',
+            // 本地代理目标地址写在 .env.development 的 VITE_PROXY_TARGET 中
+            target: env.VITE_PROXY_TARGET,
             ws: true,
           },
         },

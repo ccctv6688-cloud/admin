@@ -1,13 +1,19 @@
 <script setup lang="ts">
 import type { FallbackProps } from './fallback';
 
-import { computed, defineAsyncComponent } from 'vue';
-import { useRouter } from 'vue-router';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 import { ArrowLeft, RotateCw } from '@vben/icons';
 import { $t } from '@vben/locales';
 
 import { VbenButton } from '@vben-core/shadcn-ui';
+
+import Icon403 from './icons/icon-403.vue';
+import Icon404 from './icons/icon-404.vue';
+import Icon500 from './icons/icon-500.vue';
+import IconHello from './icons/icon-coming-soon.vue';
+import IconOffline from './icons/icon-offline.vue';
 
 interface Props extends FallbackProps {}
 
@@ -24,15 +30,7 @@ const props = withDefaults(defineProps<Props>(), {
   title: '',
 });
 
-const Icon403 = defineAsyncComponent(() => import('./icons/icon-403.vue'));
-const Icon404 = defineAsyncComponent(() => import('./icons/icon-404.vue'));
-const Icon500 = defineAsyncComponent(() => import('./icons/icon-500.vue'));
-const IconHello = defineAsyncComponent(
-  () => import('./icons/icon-coming-soon.vue'),
-);
-const IconOffline = defineAsyncComponent(
-  () => import('./icons/icon-offline.vue'),
-);
+const offlineRefreshTipVisible = ref(false);
 
 const titleText = computed(() => {
   if (props.title) {
@@ -115,14 +113,45 @@ const showRefresh = computed(() => {
   return props.status === '500' || props.status === 'offline';
 });
 
-const { push } = useRouter();
+const route = useRoute();
+const { push, replace } = useRouter();
 
 // 返回首页
 function back() {
   push(props.homePath);
 }
 
+function getRedirectPath() {
+  const redirect = route.query.redirect;
+
+  if (
+    typeof redirect === 'string' &&
+    redirect.startsWith('/') &&
+    !redirect.startsWith('//')
+  ) {
+    return redirect;
+  }
+
+  return '';
+}
+
 function refresh() {
+  if (props.status === 'offline' && !navigator.onLine) {
+    offlineRefreshTipVisible.value = true;
+    return;
+  }
+
+  offlineRefreshTipVisible.value = false;
+
+  if (props.status === 'offline') {
+    const redirectPath = getRedirectPath();
+
+    if (redirectPath) {
+      replace(redirectPath);
+      return;
+    }
+  }
+
   location.reload();
 }
 </script>
@@ -159,6 +188,12 @@ function refresh() {
         <RotateCw class="mr-2 size-4" />
         {{ $t('common.refresh') }}
       </VbenButton>
+      <p
+        v-if="offlineRefreshTipVisible"
+        class="mt-3 text-sm text-muted-foreground"
+      >
+        {{ $t('ui.fallback.offlineRefreshTip') }}
+      </p>
     </div>
   </div>
 </template>

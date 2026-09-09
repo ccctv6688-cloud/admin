@@ -1,0 +1,88 @@
+{
+  "title": "Logs",
+  "modal": {
+    "title": "Log"
+  },
+  "login": {
+    "clear": "Clear Login Logs",
+    "clearConfirmContent": "Clear login logs older than {0} days? Logs from the last {1} days will be kept.",
+    "clearConfirmTitle": "Clear Historical Login Logs",
+    "clearHistory": "Clear History",
+    "clearSuccess": "Cleared {0} login logs",
+    "days": "days",
+    "detailTitle": "Login Log Details",
+    "fields": {
+      "browser": "Browser UA",
+      "content": "Log Content",
+      "createTime": "Creation Time",
+      "ip": "Login IP",
+      "operation": "Operation",
+      "status": "Status",
+      "userId": "User ID",
+      "username": "Username"
+    },
+    "status": {
+      "failed": "Failed",
+      "success": "Succeeded"
+    },
+    "title": "Login Logs",
+    "viewDetail": "Details"
+  },
+  "operation": {
+    "clear": "Clear Operation Logs",
+    "clearConfirmContent": "Clear operation logs older than {0} days? Logs from the last {1} days will be kept.",
+    "clearConfirmTitle": "Clear Historical Operation Logs",
+    "clearHistory": "Clear History",
+    "clearSuccess": "Cleared {0} operation logs",
+    "days": "days",
+    "detailTitle": "Operation Log Details",
+    "fields": {
+      "action": "Action",
+      "costMs": "Cost(ms)",
+      "createTime": "Creation Time",
+      "errorMessage": "Error Message",
+      "ip": "Request IP",
+      "method": "Method",
+      "module": "Module",
+      "operation": "Operation",
+      "path": "Request Path",
+      "requestBody": "Request Parameters",
+      "responseBody": "Response Content",
+      "status": "Status",
+      "userId": "User ID",
+      "username": "Operator"
+    },
+    "status": {
+      "failed": "Failed",
+      "success": "Succeeded"
+    },
+    "title": "Operation Logs",
+    "viewDetail": "Details"
+  },
+  "error": {
+    "clear": "Clear Error Logs",
+    "clearConfirmContent": "Clear error logs older than {0} days? Logs from the last {1} days will be kept.",
+    "clearConfirmTitle": "Clear Historical Error Logs",
+    "clearHistory": "Clear History",
+    "clearSuccess": "Cleared {0} error logs",
+    "days": "days",
+    "detailTitle": "Error Log Details",
+    "fields": {
+      "createTime": "Creation Time",
+      "errorMessage": "Error Message",
+      "errorType": "Error Type",
+      "ip": "Request IP",
+      "method": "Method",
+      "operation": "Operation",
+      "path": "Request Path",
+      "requestBody": "Request Parameters",
+      "stackTrace": "Stack Trace",
+      "statusCode": "Status Code",
+      "userAgent": "Browser UA",
+      "userId": "User ID",
+      "username": "Operator"
+    },
+    "title": "Error Logs",
+    "viewDetail": "Details"
+  }
+}

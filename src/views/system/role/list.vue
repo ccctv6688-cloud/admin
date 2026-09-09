@@ -36,6 +36,7 @@ interface RoleExportMethodParams {
     data?: SystemRoleApi.SystemRole[];
     filename?: string;
     mode?: string;
+    original?: boolean;
     type?: string;
   };
 }
@@ -81,10 +82,16 @@ const [Grid, gridApi] = useVbenVxeGrid({
     // 使用 VXE 自带导出弹窗，但导出文件由后端接口生成。
     exportConfig: {
       exportMethod: onExport,
-      modes: ['current', 'selected', 'all', 'empty'],
+      // 默认不展示操作列
+      excludeFields: ['operation'],
       filename: $t('system.role.list'),
+      modes: ['current', 'selected', 'all', 'empty'],
       remote: true,
       type: 'csv',
+      // 真正导出时过滤“操作列”，避免用户手动勾选后仍传给后端。
+      columnFilterMethod({ column }) {
+        return column.field !== 'operation';
+      },
     },
     toolbarConfig: {
       custom: true,
@@ -237,6 +244,7 @@ async function onExport({ options }: RoleExportMethodParams) {
       exportType: options.type,
       fields: getExportFields(options),
       ids: options.mode === 'empty' ? undefined : getExportRowIds(exportRows),
+      original: options.original,
     });
 
     downloadFileFromBlob({
@@ -265,3 +273,15 @@ async function onExport({ options }: RoleExportMethodParams) {
     </Grid>
   </Page>
 </template>
+
+<style>
+/* VXE 导出弹窗挂在 body 下，scoped 样式无法命中。这里仅隐藏字段列表中的操作列。 */
+.vxe-table-export-popup-wrapper
+  .vxe-table-export--panel-column-body
+  .vxe-table-export--panel-column-option[title='操作'],
+.vxe-table-export-popup-wrapper
+  .vxe-table-export--panel-column-body
+  .vxe-table-export--panel-column-option[title='Operation'] {
+  display: none;
+}
+</style>

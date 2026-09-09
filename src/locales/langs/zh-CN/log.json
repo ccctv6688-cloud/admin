@@ -1,0 +1,88 @@
+{
+  "title": "日志",
+  "modal": {
+    "title": "日志"
+  },
+  "login": {
+    "clear": "清理登录日志",
+    "clearConfirmContent": "确定清理 {0} 天以前的登录日志吗？最近 {1} 天的日志会保留。",
+    "clearConfirmTitle": "清理历史登录日志",
+    "clearHistory": "清理历史",
+    "clearSuccess": "已清理 {0} 条登录日志",
+    "days": "天",
+    "detailTitle": "登录日志详情",
+    "fields": {
+      "browser": "浏览器标识",
+      "content": "日志内容",
+      "createTime": "创建时间",
+      "ip": "登录 IP",
+      "operation": "操作",
+      "status": "状态",
+      "userId": "用户ID",
+      "username": "用户名"
+    },
+    "status": {
+      "failed": "失败",
+      "success": "成功"
+    },
+    "title": "登录日志",
+    "viewDetail": "详情"
+  },
+  "operation": {
+    "clear": "清理操作日志",
+    "clearConfirmContent": "确定清理 {0} 天以前的操作日志吗？最近 {1} 天的日志会保留。",
+    "clearConfirmTitle": "清理历史操作日志",
+    "clearHistory": "清理历史",
+    "clearSuccess": "已清理 {0} 条操作日志",
+    "days": "天",
+    "detailTitle": "操作日志详情",
+    "fields": {
+      "action": "动作",
+      "costMs": "耗时(ms)",
+      "createTime": "创建时间",
+      "errorMessage": "异常信息",
+      "ip": "请求 IP",
+      "method": "请求方式",
+      "module": "模块",
+      "operation": "操作",
+      "path": "请求路径",
+      "requestBody": "请求参数",
+      "responseBody": "响应内容",
+      "status": "状态",
+      "userId": "用户ID",
+      "username": "操作人"
+    },
+    "status": {
+      "failed": "失败",
+      "success": "成功"
+    },
+    "title": "操作日志",
+    "viewDetail": "详情"
+  },
+  "error": {
+    "clear": "清理异常日志",
+    "clearConfirmContent": "确定清理 {0} 天以前的异常日志吗？最近 {1} 天的日志会保留。",
+    "clearConfirmTitle": "清理历史异常日志",
+    "clearHistory": "清理历史",
+    "clearSuccess": "已清理 {0} 条异常日志",
+    "days": "天",
+    "detailTitle": "异常日志详情",
+    "fields": {
+      "createTime": "创建时间",
+      "errorMessage": "异常信息",
+      "errorType": "异常类型",
+      "ip": "请求 IP",
+      "method": "请求方式",
+      "operation": "操作",
+      "path": "请求路径",
+      "requestBody": "请求参数",
+      "stackTrace": "异常堆栈",
+      "statusCode": "状态码",
+      "userAgent": "浏览器标识",
+      "userId": "用户ID",
+      "username": "操作人"
+    },
+    "title": "异常日志",
+    "viewDetail": "详情"
+  }
+}

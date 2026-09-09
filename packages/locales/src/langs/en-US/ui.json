@@ -115,6 +115,7 @@
     "offline": "Offline Page",
     "offlineError": "Oops! Network Error",
     "offlineErrorDesc": "Sorry, can't connect to the internet. Check your connection.",
+    "offlineRefreshTip": "You are still offline. Restore the network connection before refreshing.",
     "comingSoon": "Coming Soon",
     "http": {
       "requestTimeout": "The request timed out. Please try again later.",

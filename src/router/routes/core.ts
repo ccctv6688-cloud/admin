@@ -4,12 +4,17 @@ import { LOGIN_PATH } from '@vben/constants';
 import { preferences } from '@vben/preferences';
 
 import { $t } from '#/locales';
+import ComingSoon from '#/views/_core/fallback/coming-soon.vue';
+import Forbidden from '#/views/_core/fallback/forbidden.vue';
+import InternalError from '#/views/_core/fallback/internal-error.vue';
+import NotFound from '#/views/_core/fallback/not-found.vue';
+import Offline from '#/views/_core/fallback/offline.vue';
 
 const BasicLayout = () => import('#/layouts/basic.vue');
 const AuthPageLayout = () => import('#/layouts/auth.vue');
 /** 全局404页面 */
 const fallbackNotFoundRoute: RouteRecordRaw = {
-  component: () => import('#/views/_core/fallback/not-found.vue'),
+  component: NotFound,
   meta: {
     hideInBreadcrumb: true,
     hideInMenu: true,
@@ -95,12 +100,45 @@ const coreRoutes: RouteRecordRaw[] = [
   {
     name: 'Forbidden',
     path: '/403',
-    component: () => import('#/views/_core/fallback/forbidden.vue'),
+    component: Forbidden,
     meta: {
       hideInBreadcrumb: true,
       hideInMenu: true,
       hideInTab: true,
       title: '403',
+    },
+  },
+  {
+    name: 'InternalError',
+    path: '/500',
+    component: InternalError,
+    meta: {
+      hideInBreadcrumb: true,
+      hideInMenu: true,
+      hideInTab: true,
+      title: '500',
+    },
+  },
+  {
+    name: 'Offline',
+    path: '/offline',
+    component: Offline,
+    meta: {
+      hideInBreadcrumb: true,
+      hideInMenu: true,
+      hideInTab: true,
+      title: 'Offline',
+    },
+  },
+  {
+    name: 'ComingSoon',
+    path: '/coming-soon',
+    component: ComingSoon,
+    meta: {
+      hideInBreadcrumb: true,
+      hideInMenu: true,
+      hideInTab: true,
+      title: 'Coming Soon',
     },
   },
 ];

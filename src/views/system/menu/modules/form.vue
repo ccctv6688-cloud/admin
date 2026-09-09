@@ -241,6 +241,18 @@ const schema: VbenFormSchema<MenuFormValues>[] = [
   {
     component: 'Input',
     componentProps: {
+      placeholder: 'SYSTEM_USER',
+    },
+    dependencies: {
+      show: (values) => values.type !== 'catalog',
+      triggerFields: ['type'],
+    },
+    fieldName: 'permissionModule',
+    label: $t('system.menu.permissionModule'),
+  },
+  {
+    component: 'Input',
+    componentProps: {
       placeholder: 'READ_SYSTEM_MENU',
     },
     dependencies: {
